@@ -10,7 +10,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <style>
-  :root { 
+  :root {
     --primary: #dc2626; --primary-hover: #b91c1c; --primary-light: #fef2f2;
     --success: #16a34a; --success-light: #f0fdf4; --bg: #ffffff; --bg-light: #fef2f2;
     --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #fecaca;
@@ -31,9 +31,9 @@
 
   .scan-card, .input-card { background: var(--card); border-radius: 18px; padding: 20px; margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(220, 38, 38, 0.05); }
   #qr-reader { width: 100%; border-radius: 12px; overflow: hidden; background: #f1f5f9; min-height: 280px; border: 2px dashed var(--border); }
-  
+
   #qr-reader video {
-    transform: scaleX(-1) !important; 
+    transform: scaleX(-1) !important;
   }
 
   .scanner-controls { display: flex; gap: 10px; margin-top: 12px; }
@@ -48,7 +48,7 @@
   .btn-primary:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-2px); }
   .btn-secondary { background: white; color: var(--primary); border: 1.5px solid var(--border); }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
-  
+
   .btn-primary .fa-arrows-rotate, .btn-primary .fa-spinner { color: #ffffff !important; }
   .btn-primary:disabled .fa-spinner { color: #ffffff !important; animation: fa-spin 1s infinite linear; }
   @keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -68,17 +68,18 @@
   .card-title { font-size: 18px; font-weight: 800; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; color: var(--text); }
   .card-title i { color: var(--primary); margin-right: 8px; }
   .filter-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
-  .filter-row .input-group { margin-bottom: 0; flex: 1; min-width: 150px; }
+  .filter-row .input-group { margin-bottom: 0; flex: 1; min-width: 160px; }
+  .filter-row .input-field { padding: 10px 12px; font-size: 14px; }
   .btn-sm { padding: 10px 18px; font-size: 13px; width: auto; }
   .table-container { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th { background: var(--primary); color: white; font-weight: 700; padding: 14px; text-align: left; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
-  td { padding: 14px; border-bottom: 1px solid var(--border); color: var(--text); font-weight: 500; }
+  td { padding: 14px; border-bottom: 1px solid var(--border); color: var(--text); font-weight: 500; vertical-align: middle; }
   tr:nth-child(even) { background-color: var(--primary-light); }
   tr:hover td { background-color: #fee2e2; }
-  .badge { padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; display: inline-block; text-transform: uppercase; }
-  .badge-keluar { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-  .badge-masuk { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .time-stack { display: flex; flex-direction: column; gap: 3px; font-family: monospace; font-weight: 600; font-size: 13px; }
+  .total-pill { display: inline-block; padding: 5px 10px; border-radius: 8px; background: var(--primary-light); border: 1px solid var(--border); color: var(--primary); font-weight: 800; font-size: 12px; }
+  .total-pill.long { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
   .empty-state { text-align: center; padding: 50px 20px; color: var(--muted); }
   .empty-state i { font-size: 48px; margin-bottom: 12px; opacity: 0.3; color: var(--primary); }
 
@@ -87,15 +88,15 @@
   .toast.success { border-color: var(--success); color: var(--success); }
   .toast.error { border-color: var(--primary); color: var(--primary); }
 
-  #loadingOverlay { 
-    display: none; 
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-    background: rgba(15, 23, 42, 0.85); 
-    backdrop-filter: blur(4px); 
-    z-index: 99998; 
-    justify-content: center; align-items: center; flex-direction: column; 
-    color: white; 
-    animation: fadeIn 0.2s ease; 
+  #loadingOverlay {
+    display: none;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(4px);
+    z-index: 99998;
+    justify-content: center; align-items: center; flex-direction: column;
+    color: white;
+    animation: fadeIn 0.2s ease;
   }
   #loadingOverlay .spinner {
     font-size: 48px;
@@ -135,8 +136,8 @@
       <p>Scan QR Code - Auto Keluar/Masuk</p>
     </div>
     <div class="mode-switcher">
-      <button class="mode-btn active" onclick="switchMode('qr')"><i class="fa-solid fa-qrcode"></i> Scan QR</button>
-      <button class="mode-btn" onclick="switchMode('manual')"><i class="fa-solid fa-keyboard"></i> Input NIK</button>
+      <button class="mode-btn active" onclick="switchMode(event, 'qr')"><i class="fa-solid fa-qrcode"></i> Scan QR</button>
+      <button class="mode-btn" onclick="switchMode(event, 'manual')"><i class="fa-solid fa-keyboard"></i> Input NIK</button>
     </div>
     <div id="qrMode" class="scan-card">
       <div class="info-box"><i class="fa-solid fa-bolt"></i><span><strong>Auto Mode:</strong> Scan QR → Validasi Server → Otomatis</span></div>
@@ -172,6 +173,10 @@
         <span><i class="fa-solid fa-list"></i> Log Harian</span>
         <div class="filter-row">
           <div class="input-group">
+            <label>Cari NIK / Nama</label>
+            <input type="text" id="searchEmployee" class="input-field" placeholder="Ketik NIK atau nama..." oninput="applySearchFilter()" autocomplete="off">
+          </div>
+          <div class="input-group">
             <label>Pilih Tanggal</label>
             <input type="date" id="filterDate" class="input-field" style="color-scheme: light;">
           </div>
@@ -183,8 +188,18 @@
       </div>
       <div class="table-container">
         <table>
-          <thead><tr><th>Waktu</th><th>NIK</th><th>Nama</th><th>Divisi</th><th>Jenis</th></tr></thead>
-          <tbody id="logTableBody"><tr><td colspan="5" class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat data...</p></td></tr></tbody>
+          <thead>
+            <tr>
+              <th>NIK</th>
+              <th>Nama</th>
+              <th>Keluar</th>
+              <th>Masuk</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody">
+            <tr><td colspan="5" class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat data...</p></td></tr>
+          </tbody>
         </table>
       </div>
     </div>
@@ -209,17 +224,17 @@
   const API_KARYAWAN_URL = "https://www.snam110.dpdns.org/absen/api/karyawan";
   const API_LOG_URL = "https://script.google.com/macros/s/AKfycbxvZFo9oMw6SqP-W6mLiEVt92sHTxwnjPVmao_Jnje6-AbhiAE2qabM5e-YCPr84-1x/exec";
 
-  // ✅ BARU: URL file MP3 suara "OK" dari GitHub
+  // URL file MP3 suara "OK" dari GitHub
   const SCAN_SOUND_URL = "https://raw.githubusercontent.com/gustaslash14/breakout-sna/main/ok-sound.mp3";
 
   let dbKaryawan = [], html5QrCode = null, isScanning = false, currentFacingMode = "environment";
   let lastDecodedText = null, isProcessing = false, dashboardRefreshInterval = null, isDashboardLoading = false;
-  let scanAudio = null; // ✅ BARU: Object untuk audio MP3
+  let scanAudio = null;
+  let currentRawLogData = [];
 
-  // ✅ BARU: Preload audio MP3 saat halaman dimuat
   function preloadAudio() {
     scanAudio = new Audio(SCAN_SOUND_URL);
-    scanAudio.volume = 1.0; // Volume maksimal
+    scanAudio.volume = 1.0;
     scanAudio.preload = 'auto';
     scanAudio.addEventListener('canplaythrough', function() {
       console.log("✅ Audio 'OK' siap diputar");
@@ -227,14 +242,12 @@
     scanAudio.addEventListener('error', function(e) {
       console.error("❌ Gagal load audio MP3:", e);
     });
-    // Trigger preload
     scanAudio.load();
   }
 
-  // ✅ BARU: Mainkan suara "OK" dari MP3
   function playScanSound() {
     if (scanAudio) {
-      scanAudio.currentTime = 0; // Reset ke awal agar bisa replay cepat
+      scanAudio.currentTime = 0;
       const playPromise = scanAudio.play();
       if (playPromise !== undefined) {
         playPromise.catch(e => {
@@ -267,12 +280,13 @@
     document.getElementById('successSubMessage').textContent = nama;
     document.getElementById('successTime').textContent = `Waktu: ${waktu} WIB`;
     overlay.style.display = 'flex';
-    setTimeout(() => { overlay.style.display = 'none'; }, 1000); 
+    setTimeout(() => { overlay.style.display = 'none'; }, 1000);
   }
 
-  function switchMode(mode) {
+  function switchMode(event, mode) {
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-    event.target.closest('.mode-btn').classList.add('active');
+    const btn = event && event.target ? event.target.closest('.mode-btn') : null;
+    if (btn) btn.classList.add('active');
     document.getElementById('qrMode').style.display = mode === 'qr' ? 'block' : 'none';
     document.getElementById('manualMode').style.display = mode === 'manual' ? 'block' : 'none';
     if (mode === 'manual') stopScanner();
@@ -317,27 +331,24 @@
 
   function onScanSuccess(decodedText) {
     if (isProcessing) return;
-    isProcessing = true; 
+    isProcessing = true;
     lastDecodedText = null;
     stopScanner();
-    showLoading(); 
-    
-    // ✅ Mainkan suara "OK" dari MP3
-    playScanSound(); 
-    
+    showLoading();
+    playScanSound();
     autoRecord(decodedText);
   }
 
   async function autoRecord(nik) {
     const inputNIK = String(nik).trim().toUpperCase();
-    if (!inputNIK) { 
+    if (!inputNIK) {
       hideLoading();
-      showToast("❌ NIK tidak valid", "error"); 
-      isProcessing = false; 
+      showToast("❌ NIK tidak valid", "error");
+      isProcessing = false;
       setTimeout(() => { if (document.getElementById('qrMode').style.display !== 'none') startScanner(); }, 1000);
-      return; 
+      return;
     }
-    
+
     const karyawan = dbKaryawan.find(k => String(k.nik).trim().toUpperCase() === inputNIK);
     if (!karyawan) {
       hideLoading();
@@ -350,19 +361,19 @@
     const waktu = new Date().toLocaleString('id-ID', { hour12: false }).replace(',', '');
 
     try {
-      const url = `${API_LOG_URL}?action=autoRecord&nik=${encodeURIComponent(karyawan.nik)}&nama=${encodeURIComponent(karyawan.nama)}&divisi=${encodeURIComponent(karyawan.divisi)}&waktu=${encodeURIComponent(waktu)}&t=${Date.now()}`;
+      const url = `${API_LOG_URL}?action=autoRecord&nik=${encodeURIComponent(karyawan.nik)}&nama=${encodeURIComponent(karyawan.nama)}&divisi=${encodeURIComponent(karyawan.divisi || '')}&waktu=${encodeURIComponent(waktu)}&t=${Date.now()}`;
       const response = await fetch(url);
       const result = await response.json();
-      
-      hideLoading(); 
-      
+
+      hideLoading();
+
       if (result.status === "success") {
         showSuccessOverlay(result.jenis, karyawan.nama, result.waktu);
       } else {
         showToast(`❌ ${result.message}`, "error");
       }
     } catch (error) {
-      hideLoading(); 
+      hideLoading();
       console.warn("Gagal koneksi ke server:", error);
       showToast("⚠️ Koneksi server gagal", "error");
     }
@@ -379,16 +390,16 @@
     const nikInput = document.getElementById('nikInput');
     if (!nikInput.value.trim()) { showToast("❌ Masukkan NIK", "error"); nikInput.focus(); return; }
     if (isProcessing) { showToast("⏳ Sedang memproses...", "info"); return; }
-    
+
     const btn = document.getElementById('btnManualSubmit');
     const originalText = btn.innerHTML;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
     btn.disabled = true;
-    
-    showLoading(); 
+
+    showLoading();
     playScanSound();
     await autoRecord(nikInput.value.trim());
-    
+
     setTimeout(() => {
       nikInput.value = "";
       nikInput.focus();
@@ -410,27 +421,157 @@
     }
   }
 
+  function extractTimePart(val) {
+    const str = String(val || '').trim();
+    if (!str || str === '-') return '-';
+    const match = str.match(/(\d{1,2}:\d{2}(?::\d{2})?)/);
+    return match ? match[1] : str;
+  }
+
+  function formatDurationLabel(totalMenit) {
+    const safeMinutes = Math.max(0, Number(totalMenit) || 0);
+    if (safeMinutes >= 60) {
+      const jam = Math.floor(safeMinutes / 60);
+      const menit = safeMinutes % 60;
+      return `${jam}j ${menit}m`;
+    }
+    return `${safeMinutes} menit`;
+  }
+
+  function buildPersonSummaries(data) {
+    const groupedByNIK = {};
+    let totalKeluar = 0;
+    let totalMasuk = 0;
+    let activeOutCount = 0;
+
+    (data || []).forEach(record => {
+      const jenis = String(record.jenis || record.Jenis || '').toUpperCase();
+      if (jenis === 'KELUAR') totalKeluar++;
+      if (jenis === 'MASUK') totalMasuk++;
+
+      const nik = String(record.nik || record.NIK || '-').trim();
+      const nama = String(record.nama || record.Nama || '-').trim();
+      const waktuRaw = record.waktu || record.timestamp || record.time || record.Waktu || record.Timestamp || '';
+
+      if (!groupedByNIK[nik]) {
+        groupedByNIK[nik] = {
+          nik,
+          nama,
+          activities: []
+        };
+      }
+      groupedByNIK[nik].activities.push({
+        jenis,
+        waktu: waktuRaw
+      });
+    });
+
+    const summaries = Object.values(groupedByNIK).map(person => {
+      person.activities.sort((a, b) =>
+        extractTimePart(a.waktu).replace(/:/g, '').localeCompare(extractTimePart(b.waktu).replace(/:/g, ''))
+      );
+
+      let totalMenit = 0;
+      let keluarTime = null;
+      const keluarList = [];
+      const masukList = [];
+      const sessions = [];
+
+      person.activities.forEach(act => {
+        if (act.jenis === 'KELUAR') {
+          keluarTime = act.waktu;
+          const keluarJam = extractTimePart(act.waktu);
+          keluarList.push(keluarJam);
+          sessions.push({ keluar: keluarJam, masuk: '-' });
+        } else if (act.jenis === 'MASUK') {
+          const masukJam = extractTimePart(act.waktu);
+          masukList.push(masukJam);
+
+          const openSession = [...sessions].reverse().find(s => s.masuk === '-');
+          if (openSession) {
+            openSession.masuk = masukJam;
+          }
+
+          if (keluarTime) {
+            const kParts = extractTimePart(keluarTime).split(':').map(Number);
+            const mParts = masukJam.split(':').map(Number);
+            if (kParts.length >= 2 && mParts.length >= 2 && !isNaN(kParts[0]) && !isNaN(mParts[0])) {
+              const menit = (mParts[0] * 60 + mParts[1]) - (kParts[0] * 60 + kParts[1]);
+              if (menit > 0) totalMenit += menit;
+            }
+            keluarTime = null;
+          }
+        }
+      });
+
+      if (keluarTime !== null) {
+        activeOutCount++;
+      }
+
+      return {
+        nik: person.nik,
+        nama: person.nama,
+        keluarList,
+        masukList,
+        sessions,
+        totalMenit,
+        totalText: formatDurationLabel(totalMenit)
+      };
+    });
+
+    summaries.sort((a, b) => {
+      if (b.totalMenit !== a.totalMenit) return b.totalMenit - a.totalMenit;
+      return a.nama.localeCompare(b.nama, 'id', { sensitivity: 'base' });
+    });
+
+    return {
+      summaries,
+      totalKeluar,
+      totalMasuk,
+      activeOutCount
+    };
+  }
+
+  function applySearchFilter() {
+    const searchInput = document.getElementById('searchEmployee');
+    const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+    if (!query) {
+      renderTable(currentRawLogData);
+      return;
+    }
+
+    const filtered = (currentRawLogData || []).filter(record => {
+      const nik = String(record.nik || record.NIK || '').toLowerCase();
+      const nama = String(record.nama || record.Nama || '').toLowerCase();
+      return nik.includes(query) || nama.includes(query);
+    });
+
+    renderTable(filtered, true);
+  }
+
   async function loadDashboard() {
     if (isDashboardLoading) return;
     isDashboardLoading = true;
-    
+
     const btnRefresh = document.getElementById('btnRefresh');
     if (btnRefresh) {
       btnRefresh.disabled = true;
       document.getElementById('refreshIcon').className = 'fa-solid fa-spinner fa-spin';
       document.getElementById('refreshText').textContent = 'Loading...';
     }
-    
+
     const dateInput = document.getElementById('filterDate');
     if (!dateInput.value) dateInput.value = new Date().toISOString().split('T')[0];
-    
+
     document.getElementById('logTableBody').innerHTML = '<tr><td colspan="5" class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat data...</p></td></tr>';
 
     try {
       const response = await fetch(`${API_LOG_URL}?action=laporan&tanggal=${dateInput.value}&t=${Date.now()}`);
       const result = await response.json();
       if (result.status === "success" && result.data) {
-        renderTable(result.data);
+        currentRawLogData = result.data;
+        applySearchFilter();
       } else {
         throw new Error("Data tidak lengkap");
       }
@@ -446,52 +587,43 @@
     }
   }
 
-  function renderTable(data) {
+  function renderTable(data, isFiltered = false) {
     const tbody = document.getElementById('logTableBody');
-    let keluarCount = 0, masukCount = 0, totalKeluarCount = 0;
-    
+
     if (!data || data.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="5" class="empty-state"><i class="fa-solid fa-inbox"></i><p>Tidak ada data</p></td></tr>';
-    } else {
-      const sortedData = [...data].sort((a, b) => {
-        const nameA = String(a.nama || '').toUpperCase();
-        const nameB = String(b.nama || '').toUpperCase();
-        const nameCompare = nameA.localeCompare(nameB);
-        
-        if (nameCompare !== 0) return nameCompare;
-        
-        const waktuA = a.waktu || a.timestamp || a.time || a.Waktu || a.Timestamp || '';
-        const waktuB = b.waktu || b.timestamp || b.time || b.Waktu || b.Timestamp || '';
-        return String(waktuA).replace(/:/g, '').localeCompare(String(waktuB).replace(/:/g, ''));
-      });
-      
-      tbody.innerHTML = sortedData.map(row => {
-        if (row.jenis === 'KELUAR') {
-          keluarCount++;
-          totalKeluarCount++;
-        } else {
-          masukCount++;
-        }
-        
-        const waktu = row.waktu || row.timestamp || row.time || row.Waktu || row.Timestamp || '-';
-        const nik = row.nik || row.NIK || '-';
-        const nama = row.nama || row.Nama || '-';
-        const divisi = row.divisi || row.Divisi || '-';
-        const jenis = row.jenis || row.Jenis || '-';
-        
-        return `<tr>
-          <td style="font-family: monospace; font-weight: 600;">${waktu}</td>
-          <td style="font-weight: 700;">${nik}</td>
-          <td>${nama}</td>
-          <td>${divisi}</td>
-          <td><span class="badge ${jenis === 'KELUAR' ? 'badge-keluar' : 'badge-masuk'}">${jenis}</span></td>
-        </tr>`;
-      }).join('');
+      const emptyMsg = isFiltered ? 'Karyawan dengan NIK/Nama tersebut tidak ditemukan' : 'Tidak ada data';
+      tbody.innerHTML = `<tr><td colspan="5" class="empty-state"><i class="fa-solid fa-inbox"></i><p>${emptyMsg}</p></td></tr>`;
+      document.getElementById('statKeluar').textContent = 0;
+      document.getElementById('statMasuk').textContent = 0;
+      document.getElementById('statTotalKeluar').textContent = 0;
+      return;
     }
-    
-    document.getElementById('statKeluar').textContent = keluarCount;
-    document.getElementById('statMasuk').textContent = masukCount;
-    document.getElementById('statTotalKeluar').textContent = totalKeluarCount;
+
+    const { summaries, totalKeluar, totalMasuk, activeOutCount } = buildPersonSummaries(data);
+
+    tbody.innerHTML = summaries.map(item => {
+      const keluarHtml = item.keluarList.length > 0
+        ? `<div class="time-stack">${item.keluarList.map(t => `<span>${t}</span>`).join('')}</div>`
+        : '<span style="color: var(--muted);">-</span>';
+
+      const masukHtml = item.masukList.length > 0
+        ? `<div class="time-stack">${item.masukList.map(t => `<span>${t}</span>`).join('')}</div>`
+        : '<span style="color: var(--muted);">-</span>';
+
+      const pillClass = item.totalMenit >= 60 ? 'total-pill long' : 'total-pill';
+
+      return `<tr>
+        <td style="font-weight: 700;">${item.nik}</td>
+        <td style="font-weight: 600;">${item.nama}</td>
+        <td>${keluarHtml}</td>
+        <td>${masukHtml}</td>
+        <td><span class="${pillClass}">${item.totalText}</span></td>
+      </tr>`;
+    }).join('');
+
+    document.getElementById('statKeluar').textContent = activeOutCount;
+    document.getElementById('statMasuk').textContent = totalMasuk;
+    document.getElementById('statTotalKeluar').textContent = totalKeluar;
   }
 
   async function loadAllData() {
@@ -502,7 +634,8 @@
       const response = await fetch(`${API_LOG_URL}?action=allData&t=${Date.now()}`);
       const result = await response.json();
       if (result.status === "success" && result.data) {
-        renderTable(result.data);
+        currentRawLogData = result.data;
+        applySearchFilter();
       }
     } catch (error) {
       document.getElementById('logTableBody').innerHTML = '<tr><td colspan="5" class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><p>Gagal memuat data</p></td></tr>';
@@ -526,75 +659,39 @@
         const result = await res.json();
         if (result.status === "success") rawData = result.data;
       } catch(e) { console.error("Gagal fetch data PDF", e); }
-      
+
       if (!rawData || rawData.length === 0) {
-        showToast("❌ Tidak ada data untuk tanggal ini", "error"); 
+        showToast("❌ Tidak ada data untuk tanggal ini", "error");
         if (btn) { btn.innerHTML = originalText; btn.disabled = false; }
         return;
       }
 
-      const totalKeluar = rawData.filter(d => d.jenis === 'KELUAR').length;
-      const totalMasuk = rawData.filter(d => d.jenis === 'MASUK').length;
+      const { summaries, totalKeluar, totalMasuk } = buildPersonSummaries(rawData);
 
-      const groupedByNIK = {};
-      rawData.forEach(record => {
-        if (!groupedByNIK[record.nik]) groupedByNIK[record.nik] = { nik: record.nik, nama: record.nama, divisi: record.divisi, activities: [] };
-        groupedByNIK[record.nik].activities.push(record);
-      });
-
-      const tableData = [];
-      Object.values(groupedByNIK).forEach(person => {
-        person.activities.sort((a, b) => String(a.waktu).replace(/:/g, '').localeCompare(String(b.waktu).replace(/:/g, '')));
-        let totalMenit = 0, keluarTime = null;
-        const sessions = [];
-        
-        person.activities.forEach(act => {
-          if (act.jenis === 'KELUAR') {
-            keluarTime = act.waktu;
-            sessions.push({ keluar: act.waktu, masuk: null });
-          } else if (act.jenis === 'MASUK' && keluarTime) {
-            const lastSession = sessions[sessions.length - 1];
-            if (lastSession && !lastSession.masuk) {
-              lastSession.masuk = act.waktu;
-              const timePartsKeluar = keluarTime.split(':').map(Number);
-              const timePartsMasuk = act.waktu.split(':').map(Number);
-              
-              if (timePartsKeluar.length >= 2 && timePartsMasuk.length >= 2) {
-                const menit = (timePartsMasuk[0] * 60 + timePartsMasuk[1]) - (timePartsKeluar[0] * 60 + timePartsKeluar[1]);
-                lastSession.durasi = menit > 0 ? menit : 0;
-                totalMenit += lastSession.durasi;
-              }
-            }
-            keluarTime = null;
-          }
-        });
-        
-        const sessionsStr = sessions.map(s => `${s.keluar} - ${s.masuk || '-'}`).join('\n');
-        const totalJam = totalMenit >= 60 ? `${Math.floor(totalMenit / 60)}j ${totalMenit % 60}m` : `${totalMenit} menit`;
-        tableData.push([person.nik, person.nama, sessionsStr, totalJam, totalMenit]);
-      });
-
-      tableData.sort((a, b) => b[4] - a[4]); 
-      
-      const displayData = tableData.map(row => [row[0], row[1], row[2], row[3]]);
+      const displayData = summaries.map(item => [
+        item.nik,
+        item.nama,
+        item.sessions.map(s => `${s.keluar} - ${s.masuk}`).join('\n'),
+        item.totalText
+      ]);
 
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF('portrait', 'mm', 'a4');
       const pageWidth = doc.internal.pageSize.getWidth();
-      
+
       doc.setFillColor(220, 38, 38);
       doc.rect(0, 0, pageWidth, 50, 'F');
-      
+
       doc.setTextColor(255, 255, 255);
       doc.setFontSize(20); doc.setFont('helvetica', 'bold');
       doc.text('LAPORAN IZIN KELUAR HARIAN', pageWidth / 2, 15, { align: 'center' });
       doc.setFontSize(13); doc.setFont('helvetica', 'normal');
       doc.text(`Tanggal: ${tanggal}`, pageWidth / 2, 24, { align: 'center' });
-      
+
       doc.setFontSize(11); doc.setFont('helvetica', 'bold');
       doc.text(`Total Absen Keluar: ${totalKeluar}`, pageWidth / 2, 34, { align: 'center' });
       doc.text(`Total Keluar: ${totalKeluar}  |  Total Masuk: ${totalMasuk}`, pageWidth / 2, 41, { align: 'center' });
-      
+
       doc.autoTable({
         startY: 58,
         head: [['NIK', 'Nama', 'Absen Keluar - Masuk', 'Total Waktu']],
@@ -606,12 +703,12 @@
         alternateRowStyles: { fillColor: [254, 242, 242] },
         margin: { left: 10, right: 10 }
       });
-      
+
       const finalY = doc.lastAutoTable.finalY + 10;
       doc.setFontSize(9); doc.setTextColor(100, 116, 139);
       doc.text('SNA Medika - Healthcare Product Solution', pageWidth / 2, finalY, { align: 'center' });
       doc.text(`Dicetak pada: ${new Date().toLocaleString('id-ID')}`, pageWidth / 2, finalY + 5, { align: 'center' });
-      
+
       doc.save(`Laporan_Izin_${tanggal}.pdf`);
       showToast("✅ PDF berhasil diunduh", "success");
     } catch (err) {
@@ -626,10 +723,10 @@
     const today = new Date().toISOString().split('T')[0];
     const filterDate = document.getElementById('filterDate');
     if (filterDate) filterDate.value = today;
-    
-    preloadAudio(); // ✅ BARU: Preload audio MP3 saat halaman dimuat
+
+    preloadAudio();
     loadKaryawanData();
-    
+
     if (window.innerWidth >= 769) {
       loadDashboard();
       if (dashboardRefreshInterval) clearInterval(dashboardRefreshInterval);

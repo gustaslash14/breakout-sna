@@ -20,31 +20,17 @@
 
   .mobile-view { display: none; min-height: 100vh; padding: 20px; position: relative; }
   .mobile-container { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; }
-  .mobile-header { text-align: center; margin-bottom: 20px; padding-top: 10px; }
-  .mobile-logo { width: 64px; height: 64px; background: linear-gradient(135deg, var(--primary), #991b1b); border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: white; margin: 0 auto 10px; box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3); }
+  .mobile-header { text-align: center; margin-bottom: 25px; padding-top: 15px; }
+  .mobile-logo { width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary), #991b1b); border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; color: white; margin: 0 auto 12px; box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3); }
   .mobile-header h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; color: var(--primary); }
   .mobile-header p { color: var(--muted); font-size: 13px; }
 
-  .sync-bar {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    background: white; border: 1px solid var(--border); border-radius: 12px;
-    padding: 9px 12px; margin-bottom: 14px; font-size: 12px; font-weight: 700;
-    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.04);
-  }
-  .sync-status { display: flex; align-items: center; gap: 6px; color: var(--success); }
-  .sync-status.pending { color: #d97706; }
-  .sync-status.error { color: var(--primary); }
-  .sync-retry-btn {
-    background: var(--primary-light); color: var(--primary); border: 1px solid var(--border);
-    border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
-  }
-
-  .mode-switcher { display: flex; gap: 8px; margin-bottom: 16px; background: white; padding: 5px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(220, 38, 38, 0.05); }
-  .mode-btn { flex: 1; padding: 11px; border: none; border-radius: 10px; background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .mode-switcher { display: flex; gap: 8px; margin-bottom: 18px; background: white; padding: 5px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(220, 38, 38, 0.05); }
+  .mode-btn { flex: 1; padding: 11px; border: none; border-radius: 10px; background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 6px; }
   .mode-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3); }
 
-  .scan-card, .input-card { background: var(--card); border-radius: 18px; padding: 18px; margin-bottom: 14px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(220, 38, 38, 0.05); }
-  #qr-reader { width: 100%; border-radius: 12px; overflow: hidden; background: #f1f5f9; min-height: 260px; border: 2px dashed var(--border); }
+  .scan-card, .input-card { background: var(--card); border-radius: 18px; padding: 20px; margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(220, 38, 38, 0.05); }
+  #qr-reader { width: 100%; border-radius: 12px; overflow: hidden; background: #f1f5f9; min-height: 280px; border: 2px dashed var(--border); }
 
   #qr-reader video {
     transform: scaleX(-1) !important;
@@ -52,42 +38,22 @@
 
   .scanner-controls { display: flex; gap: 10px; margin-top: 12px; }
 
-  .recent-box {
-    background: white; border: 1px solid var(--border); border-radius: 16px;
-    padding: 14px 16px; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.04);
-  }
-  .recent-title {
-    font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase;
-    letter-spacing: 0.5px; margin-bottom: 10px; display: flex; justify-content: space-between;
-  }
-  .recent-list { display: flex; flex-direction: column; gap: 8px; max-height: 170px; overflow-y: auto; }
-  .recent-item {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 8px 10px; border-radius: 10px; background: var(--primary-light); font-size: 12px;
-  }
-  .recent-name { font-weight: 700; color: var(--text); }
-  .recent-meta { color: var(--muted); font-size: 11px; font-family: monospace; }
-  .badge-jenis { padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; }
-  .badge-keluar { background: #fee2e2; color: #b91c1c; }
-  .badge-masuk { background: #dcfce7; color: #15803d; }
-  .badge-antre { background: #fef3c7; color: #b45309; }
-
   .input-group { margin-bottom: 14px; }
   .input-group label { display: block; color: var(--muted); font-size: 11px; font-weight: 700; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .input-field { width: 100%; padding: 13px; background: var(--bg-light); border: 1.5px solid var(--border); border-radius: 10px; color: var(--text); font-size: 16px; font-weight: 600; outline: none; transition: 0.2s; }
+  .input-field { width: 100%; padding: 13px; background: var(--bg-light); border: 1.5px solid var(--border); border-radius: 10px; color: var(--text); font-size: 16px; font-weight: 600; outline: none; transition: 0.3s; }
   .input-field:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1); }
 
-  .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; color: white; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; color: white; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.3s; }
   .btn-primary { background: var(--primary); box-shadow: 0 6px 18px rgba(220, 38, 38, 0.25); }
-  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-2px); }
   .btn-secondary { background: white; color: var(--primary); border: 1.5px solid var(--border); }
-  .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
 
   .btn-primary .fa-arrows-rotate, .btn-primary .fa-spinner { color: #ffffff !important; }
   .btn-primary:disabled .fa-spinner { color: #ffffff !important; animation: fa-spin 1s infinite linear; }
   @keyframes fa-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-  .info-box { background: var(--primary-light); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; color: var(--primary); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .info-box { background: var(--primary-light); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 14px; font-size: 12px; color: var(--primary); font-weight: 600; display: flex; align-items: center; gap: 8px; }
 
   .desktop-view { display: none; min-height: 100vh; background: var(--bg-light); padding: 30px; }
   .desktop-container { max-width: 1400px; margin: 0 auto; }
@@ -117,11 +83,21 @@
   .empty-state { text-align: center; padding: 50px 20px; color: var(--muted); }
   .empty-state i { font-size: 48px; margin-bottom: 12px; opacity: 0.3; color: var(--primary); }
 
-  .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-120px); background: white; border: 1.5px solid var(--border); color: var(--text); padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.16); z-index: 99999; transition: transform 0.25s ease; width: 92%; max-width: 420px; text-align: center; display: flex; align-items: center; gap: 8px; justify-content: center; pointer-events: none; }
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: white; border: 1px solid var(--border); color: var(--text); padding: 14px 20px; border-radius: 12px; font-size: 14px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,0.15); z-index: 999999; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); width: 90%; max-width: 380px; text-align: center; display: flex; align-items: center; gap: 8px; justify-content: center; }
   .toast.show { transform: translateX(-50%) translateY(0); }
-  .toast.success { border-color: var(--success); background: var(--success-light); color: #15803d; }
-  .toast.error { border-color: var(--primary); background: var(--primary-light); color: #b91c1c; }
-  .toast.info { border-color: #d97706; background: #fffbeb; color: #b45309; }
+  .toast.success { border-color: var(--success); color: var(--success); }
+  .toast.error { border-color: var(--primary); color: var(--primary); background: #fff5f5; }
+
+  #successOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px); z-index: 99999; justify-content: center; align-items: center; flex-direction: column; color: white; padding: 24px; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes bounceIn { 0% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1.05); } 70% { transform: scale(0.9); } 100% { transform: scale(1); opacity: 1; } }
+  .success-icon { font-size: 100px; margin-bottom: 20px; animation: bounceIn 0.4s; }
+  .success-icon.keluar { color: #dc2626; }
+  .success-icon.masuk { color: #16a34a; }
+  .success-icon.ditolak { color: #f59e0b; }
+  .success-message { font-size: 26px; font-weight: 800; text-align: center; margin-bottom: 8px; }
+  .success-submessage { font-size: 17px; color: #e2e8f0; text-align: center; margin-bottom: 8px; font-weight: 600; }
+  .success-time { font-size: 14px; color: #94a3b8; font-family: monospace; text-align: center; }
 
   @media (max-width: 768px) { .mobile-view { display: block !important; } .desktop-view { display: none !important; } }
   @media (min-width: 769px) { .mobile-view { display: none !important; } .desktop-view { display: block !important; } }
@@ -138,47 +114,24 @@
       <h1>Izin Keluar Area</h1>
       <p>Scan QR Code - Auto Keluar/Masuk</p>
     </div>
-
-    <div class="sync-bar">
-      <div id="syncStatus" class="sync-status">
-        <i class="fa-solid fa-circle-check"></i>
-        <span>Sinkron (Antrean: <strong id="pendingCount">0</strong>)</span>
-      </div>
-      <button type="button" class="sync-retry-btn" onclick="flushQueue(true)">
-        <i class="fa-solid fa-rotate"></i> Kirim Ulang
-      </button>
-    </div>
-
     <div class="mode-switcher">
       <button type="button" class="mode-btn active" onclick="switchMode(event, 'qr')"><i class="fa-solid fa-qrcode"></i> Scan QR</button>
       <button type="button" class="mode-btn" onclick="switchMode(event, 'manual')"><i class="fa-solid fa-keyboard"></i> Input NIK</button>
     </div>
-
     <div id="qrMode" class="scan-card">
-      <div class="info-box"><i class="fa-solid fa-bolt"></i><span><strong>Fast Mode:</strong> Kamera tetap aktif, antrean tersimpan aman & otomatis terkirim.</span></div>
+      <div class="info-box"><i class="fa-solid fa-bolt"></i><span><strong>Auto Mode:</strong> Scan QR → Validasi → Otomatis</span></div>
       <div id="qr-reader"></div>
       <div class="scanner-controls">
         <button type="button" class="btn btn-primary" id="btnStartScan" onclick="toggleScanner()"><i class="fa-solid fa-camera"></i> Mulai Scan</button>
         <button type="button" class="btn btn-secondary" id="btnSwitchCam" onclick="switchCamera()" style="display:none;"><i class="fa-solid fa-rotate"></i> Ganti Kamera</button>
       </div>
     </div>
-
     <div id="manualMode" class="input-card" style="display: none;">
       <div class="input-group">
         <label>NIK Karyawan</label>
         <input type="text" id="nikInput" class="input-field" placeholder="Contoh: 3.26.09.150452" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();autoRecordManual();}">
       </div>
       <button type="button" class="btn btn-primary" id="btnManualSubmit" onclick="autoRecordManual()"><i class="fa-solid fa-paper-plane"></i> Kirim</button>
-    </div>
-
-    <div class="recent-box">
-      <div class="recent-title">
-        <span><i class="fa-solid fa-clock-rotate-left"></i> Tercatat di Perangkat Ini</span>
-        <span id="dbCountLabel">DB: 0</span>
-      </div>
-      <div id="recentList" class="recent-list">
-        <div style="color: var(--muted); font-size: 12px; text-align: center; padding: 8px;">Belum ada absen terbaru</div>
-      </div>
     </div>
   </div>
 </div>
@@ -234,15 +187,22 @@
 
 <div id="toast" class="toast"></div>
 
+<div id="successOverlay">
+  <i id="successIcon" class="fa-solid fa-circle-check success-icon"></i>
+  <h2 id="successMessage" class="success-message">BERHASIL!</h2>
+  <p id="successSubMessage" class="success-submessage">-</p>
+  <p id="successTime" class="success-time">-</p>
+</div>
+
 <script>
   const API_KARYAWAN_URL = "https://www.snam110.dpdns.org/absen/api/karyawan";
-  const API_LOG_URL = "https://script.google.com/macros/s/AKfycbzO5q8KpuBUsaHKHCu5viIPHQpPnH7bEL93-eeuVjODG7B_p7x8QvgqVAMAzD7uagfZ/exec";
+  const API_LOG_URL = "https://script.google.com/macros/s/AKfycbxvZFo9oMw6SqP-W6mLiEVt92sHTxwnjPVmao_Jnje6-AbhiAE2qabM5e-YCPr84-1x/exec";
   const SCAN_SOUND_URL = "https://raw.githubusercontent.com/gustaslash14/breakout-sna/main/ok-sound.mp3";
 
   const STORAGE_DB_KEY = "sna_breakout_db_karyawan_v1";
-  const STORAGE_QUEUE_KEY = "sna_breakout_queue_v1";
-  const STORAGE_RECENT_KEY = "sna_breakout_recent_v1";
-  const DUPLICATE_COOLDOWN_MS = 4000;
+  const STORAGE_QUEUE_KEY = "sna_breakout_queue_v2";
+  const STORAGE_DAILY_STATE_KEY = "sna_breakout_daily_state_v2";
+  const DUPLICATE_COOLDOWN_MS = 3500;
 
   let dbKaryawan = [];
   let dbByNik = new Map();
@@ -256,9 +216,18 @@
   let currentRawLogData = [];
   let recentScanMap = new Map();
   let syncQueue = [];
-  let recentLogs = [];
+  let dailyState = { date: "", counts: {} };
   let isFlushingQueue = false;
   let toastTimer = null;
+  let overlayTimer = null;
+
+  function getTodayLocalStr() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
 
   function loadLocalCache() {
     try {
@@ -277,16 +246,29 @@
       }
     } catch (e) {}
 
+    loadDailyState();
+  }
+
+  function loadDailyState() {
+    const today = getTodayLocalStr();
     try {
-      const savedRecent = localStorage.getItem(STORAGE_RECENT_KEY);
-      if (savedRecent) {
-        const parsedRecent = JSON.parse(savedRecent);
-        if (Array.isArray(parsedRecent)) recentLogs = parsedRecent;
+      const raw = localStorage.getItem(STORAGE_DAILY_STATE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.date === today && parsed.counts) {
+          dailyState = parsed;
+          return;
+        }
       }
     } catch (e) {}
+    dailyState = { date: today, counts: {} };
+    saveDailyState();
+  }
 
-    updateSyncUI();
-    renderRecentList();
+  function saveDailyState() {
+    try {
+      localStorage.setItem(STORAGE_DAILY_STATE_KEY, JSON.stringify(dailyState));
+    } catch (e) {}
   }
 
   function setKaryawanCache(list, persist = true) {
@@ -296,8 +278,6 @@
       const key = String(k.nik || '').trim().toUpperCase();
       if (key) dbByNik.set(key, k);
     });
-    const label = document.getElementById('dbCountLabel');
-    if (label) label.textContent = `DB: ${dbKaryawan.length}`;
     if (persist) {
       try { localStorage.setItem(STORAGE_DB_KEY, JSON.stringify(dbKaryawan)); } catch (e) {}
     }
@@ -305,53 +285,39 @@
 
   function saveQueue() {
     try { localStorage.setItem(STORAGE_QUEUE_KEY, JSON.stringify(syncQueue)); } catch (e) {}
-    updateSyncUI();
   }
 
-  function saveRecent(entry) {
-    recentLogs = [entry, ...recentLogs.filter(x => x.id !== entry.id)].slice(0, 8);
-    try { localStorage.setItem(STORAGE_RECENT_KEY, JSON.stringify(recentLogs)); } catch (e) {}
-    renderRecentList();
-  }
+  async function syncTodayStateFromServer() {
+    const today = getTodayLocalStr();
+    loadDailyState();
+    try {
+      const res = await fetch(`${API_LOG_URL}?action=laporan&tanggal=${today}&t=${Date.now()}`, { cache: 'no-store' });
+      const result = await res.json();
+      if (result.status === "success" && Array.isArray(result.data)) {
+        const serverCounts = {};
+        result.data.forEach(row => {
+          const nik = String(row.nik || row.NIK || '').trim().toUpperCase();
+          const jenis = String(row.jenis || row.Jenis || '').trim().toUpperCase();
+          if (!nik) return;
+          if (!serverCounts[nik]) serverCounts[nik] = { keluar: 0, masuk: 0 };
+          if (jenis === 'KELUAR') serverCounts[nik].keluar++;
+          if (jenis === 'MASUK') serverCounts[nik].masuk++;
+        });
 
-  function renderRecentList() {
-    const container = document.getElementById('recentList');
-    if (!container) return;
-    if (!recentLogs.length) {
-      container.innerHTML = '<div style="color: var(--muted); font-size: 12px; text-align: center; padding: 8px;">Belum ada absen terbaru</div>';
-      return;
-    }
-    container.innerHTML = recentLogs.map(item => {
-      const badgeClass = item.pending
-        ? 'badge-antre'
-        : (item.jenis === 'MASUK' ? 'badge-masuk' : 'badge-keluar');
-      const badgeText = item.pending ? 'ANTRE' : (item.jenis || 'OK');
-      return `<div class="recent-item">
-        <div>
-          <div class="recent-name">${item.nama}</div>
-          <div class="recent-meta">${item.nik} • ${item.waktu}</div>
-        </div>
-        <span class="badge-jenis ${badgeClass}">${badgeText}</span>
-      </div>`;
-    }).join('');
-  }
+        // Gabungkan dengan antrean lokal yang belum terkirim hari ini
+        syncQueue.forEach(job => {
+          if (job.tanggal === today) {
+            const nik = String(job.nik || '').trim().toUpperCase();
+            if (!serverCounts[nik]) serverCounts[nik] = { keluar: 0, masuk: 0 };
+            if (job.expectedJenis === 'KELUAR') serverCounts[nik].keluar++;
+            if (job.expectedJenis === 'MASUK') serverCounts[nik].masuk++;
+          }
+        });
 
-  function updateSyncUI(state = null) {
-    const el = document.getElementById('syncStatus');
-    const countEl = document.getElementById('pendingCount');
-    if (countEl) countEl.textContent = syncQueue.length;
-    if (!el) return;
-
-    el.classList.remove('pending', 'error');
-    if (state === 'error') {
-      el.classList.add('error');
-      el.innerHTML = `<i class="fa-solid fa-wifi"></i><span>Gagal kirim (<strong id="pendingCount">${syncQueue.length}</strong> antrean)</span>`;
-    } else if (syncQueue.length > 0 || isFlushingQueue) {
-      el.classList.add('pending');
-      el.innerHTML = `<i class="fa-solid fa-rotate fa-spin"></i><span>Mengirim (<strong id="pendingCount">${syncQueue.length}</strong> antrean)</span>`;
-    } else {
-      el.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>Sinkron (Antrean: <strong id="pendingCount">0</strong>)</span>`;
-    }
+        dailyState = { date: today, counts: serverCounts };
+        saveDailyState();
+      }
+    } catch (e) {}
   }
 
   function preloadAudio() {
@@ -376,7 +342,30 @@
     t.innerHTML = `<i class="fa-solid ${icons[type] || 'fa-circle-info'}"></i> ${msg}`;
     t.className = `toast ${type} show`;
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function showSuccessOverlay(jenis, nama, waktu) {
+    const overlay = document.getElementById('successOverlay');
+    const icon = document.getElementById('successIcon');
+    if (overlayTimer) clearTimeout(overlayTimer);
+
+    if (jenis === 'DITOLAK') {
+      icon.className = 'fa-solid fa-ban success-icon ditolak';
+      document.getElementById('successMessage').textContent = 'Jatah istirahat sudah habis!';
+      document.getElementById('successSubMessage').textContent = nama;
+      document.getElementById('successTime').textContent = 'Maksimal 1x Keluar & 1x Masuk per hari';
+      overlay.style.display = 'flex';
+      overlayTimer = setTimeout(() => { overlay.style.display = 'none'; }, 1400);
+      return;
+    }
+
+    icon.className = `fa-solid fa-arrow-right-${jenis === 'KELUAR' ? 'from-bracket success-icon keluar' : 'to-bracket success-icon masuk'}`;
+    document.getElementById('successMessage').textContent = `✅ BERHASIL ${jenis}`;
+    document.getElementById('successSubMessage').textContent = nama;
+    document.getElementById('successTime').textContent = `Waktu: ${waktu} WIB`;
+    overlay.style.display = 'flex';
+    overlayTimer = setTimeout(() => { overlay.style.display = 'none'; }, 850);
   }
 
   function switchMode(event, mode) {
@@ -489,11 +478,10 @@
     if (now - lastTime < DUPLICATE_COOLDOWN_MS) return;
     recentScanMap.set(nik, now);
 
-    playScanSound();
-    enqueueAttendance(nik);
+    processAttendance(nik);
   }
 
-  async function enqueueAttendance(nik) {
+  async function processAttendance(nik) {
     const inputNIK = String(nik || '').trim().toUpperCase();
     if (!inputNIK) {
       showToast("❌ NIK tidak valid", "error");
@@ -506,89 +494,93 @@
 
     const karyawan = dbByNik.get(inputNIK);
     if (!karyawan) {
-      showToast(`❌ NIK ${inputNIK} tidak ditemukan`, "error");
+      showToast("❌ NIK tidak ditemukan di database", "error");
       return;
     }
 
-    const waktu = new Date().toLocaleString('id-ID', { hour12: false }).replace(',', '');
+    loadDailyState();
+    const today = getTodayLocalStr();
+    const personCount = dailyState.counts[inputNIK] || { keluar: 0, masuk: 0 };
+    const totalTapHariIni = personCount.keluar + personCount.masuk;
+
+    // 🔒 Batas maksimal 1x KELUAR dan 1x MASUK (lebih dari 2x langsung ditolak)
+    if (totalTapHariIni >= 2 || (personCount.keluar >= 1 && personCount.masuk >= 1)) {
+      showToast("Jatah istirahat sudah habis!", "error");
+      showSuccessOverlay("DITOLAK", karyawan.nama, "-");
+      return;
+    }
+
+    const expectedJenis = personCount.keluar === 0 ? "KELUAR" : "MASUK";
+    if (expectedJenis === "KELUAR") {
+      personCount.keluar += 1;
+    } else {
+      personCount.masuk += 1;
+    }
+    dailyState.counts[inputNIK] = personCount;
+    saveDailyState();
+
+    const now = new Date();
+    const waktuJam = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+    const waktuFull = now.toLocaleString('id-ID', { hour12: false }).replace(',', '');
     const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
-    const job = {
+    playScanSound();
+    showSuccessOverlay(expectedJenis, karyawan.nama, waktuJam);
+
+    syncQueue.push({
       id,
+      tanggal: today,
       nik: String(karyawan.nik).trim(),
       nama: String(karyawan.nama).trim(),
       divisi: String(karyawan.divisi || '').trim(),
-      waktu,
+      waktu: waktuFull,
+      expectedJenis,
       attempts: 0
-    };
-
-    syncQueue.push(job);
-    saveQueue();
-
-    saveRecent({
-      id,
-      nik: job.nik,
-      nama: job.nama,
-      waktu: extractTimePart(waktu),
-      jenis: 'PROSES',
-      pending: true
     });
-
-    showToast(`⚡ ${job.nama} masuk antrean`, "info");
+    saveQueue();
     flushQueue();
   }
 
   async function sendSingleJob(job) {
-    const url = `${API_LOG_URL}?action=autoRecord&nik=${encodeURIComponent(job.nik)}&nama=${encodeURIComponent(job.nama)}&divisi=${encodeURIComponent(job.divisi || '')}&waktu=${encodeURIComponent(job.waktu)}&t=${Date.now()}`;
+    const url = `${API_LOG_URL}?action=autoRecord&txId=${encodeURIComponent(job.id)}&nik=${encodeURIComponent(job.nik)}&nama=${encodeURIComponent(job.nama)}&divisi=${encodeURIComponent(job.divisi || '')}&waktu=${encodeURIComponent(job.waktu)}&t=${Date.now()}`;
     const response = await fetch(url, { cache: 'no-store' });
     const result = await response.json();
-    if (!response.ok || result.status !== "success") {
-      throw new Error(result.message || "Gagal mencatat ke server");
-    }
-    return result;
+    return { ok: response.ok, result };
   }
 
-  async function flushQueue(manualTrigger = false) {
-    if (isFlushingQueue) return;
-    if (!syncQueue.length) {
-      updateSyncUI();
-      if (manualTrigger) showToast("✅ Semua data sudah tersinkron", "success");
-      return;
-    }
-
+  async function flushQueue() {
+    if (isFlushingQueue || !syncQueue.length) return;
     isFlushingQueue = true;
-    updateSyncUI();
 
     while (syncQueue.length > 0) {
       const job = syncQueue[0];
       try {
-        const result = await sendSingleJob(job);
-        syncQueue.shift();
-        saveQueue();
+        const { ok, result } = await sendSingleJob(job);
 
-        saveRecent({
-          id: job.id,
-          nik: job.nik,
-          nama: job.nama,
-          waktu: extractTimePart(result.waktu || job.waktu),
-          jenis: result.jenis || 'OK',
-          pending: false
-        });
+        if (ok && result.status === "success") {
+          syncQueue.shift();
+          saveQueue();
+        } else if (ok && result.status === "error" && String(result.message || "").toLowerCase().includes("habis")) {
+          // Jika di server ternyata sudah 2x, tandai lokal sudah habis dan hapus dari antrean
+          loadDailyState();
+          const nikKey = String(job.nik || '').trim().toUpperCase();
+          dailyState.counts[nikKey] = { keluar: 1, masuk: 1 };
+          saveDailyState();
 
-        showToast(`✅ ${result.jenis || 'BERHASIL'}: ${job.nama} (${extractTimePart(result.waktu || job.waktu)})`, "success");
+          syncQueue.shift();
+          saveQueue();
+          showToast("Jatah istirahat sudah habis!", "error");
+        } else {
+          throw new Error(result.message || "Gagal mencatat ke server");
+        }
       } catch (err) {
         job.attempts = (job.attempts || 0) + 1;
         saveQueue();
-        updateSyncUI('error');
-        if (manualTrigger) {
-          showToast("⚠️ Gagal kirim, akan dicoba otomatis lagi", "error");
-        }
         break;
       }
     }
 
     isFlushingQueue = false;
-    updateSyncUI();
 
     if (window.innerWidth >= 769) {
       loadDashboard();
@@ -604,10 +596,9 @@
       return;
     }
 
-    playScanSound();
     nikInput.value = "";
     nikInput.focus();
-    await enqueueAttendance(rawVal);
+    await processAttendance(rawVal);
   }
 
   async function loadKaryawanData(silent = false) {
@@ -766,7 +757,7 @@
     }
 
     const dateInput = document.getElementById('filterDate');
-    if (!dateInput.value) dateInput.value = new Date().toISOString().split('T')[0];
+    if (!dateInput.value) dateInput.value = getTodayLocalStr();
 
     if (!currentRawLogData.length) {
       document.getElementById('logTableBody').innerHTML = '<tr><td colspan="5" class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Memuat data...</p></td></tr>';
@@ -851,7 +842,7 @@
   }
 
   function openPdfModal() {
-    const dateInput = document.getElementById('filterDate').value || new Date().toISOString().split('T')[0];
+    const dateInput = document.getElementById('filterDate').value || getTodayLocalStr();
     generatePdf(dateInput);
   }
 
@@ -927,20 +918,24 @@
     }
   }
 
-  window.addEventListener('online', () => flushQueue(false));
+  window.addEventListener('online', () => {
+    flushQueue();
+    syncTodayStateFromServer();
+  });
 
-  window.addEventListener('load', function() {
-    const today = new Date().toISOString().split('T')[0];
+  window.addEventListener('load', async function() {
+    const today = getTodayLocalStr();
     const filterDate = document.getElementById('filterDate');
     if (filterDate) filterDate.value = today;
 
     loadLocalCache();
     preloadAudio();
-    loadKaryawanData(true);
-    flushQueue(false);
+    await loadKaryawanData(true);
+    await syncTodayStateFromServer();
+    flushQueue();
 
     setInterval(() => {
-      if (syncQueue.length > 0 && !isFlushingQueue) flushQueue(false);
+      if (syncQueue.length > 0 && !isFlushingQueue) flushQueue();
     }, 8000);
 
     if (window.innerWidth >= 769) {

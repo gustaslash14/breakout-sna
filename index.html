@@ -201,8 +201,9 @@
 
   const STORAGE_DB_KEY = "sna_breakout_db_karyawan_v1";
   const STORAGE_QUEUE_KEY = "sna_breakout_queue_v2";
-  const STORAGE_DAILY_STATE_KEY = "sna_breakout_daily_state_v2";
+  const STORAGE_DAILY_STATE_KEY = "sna_breakout_daily_state_v3";
   const DUPLICATE_COOLDOWN_MS = 3500;
+  const SERVER_SYNC_INTERVAL_MS = 10000;
 
   let dbKaryawan = [];
   let dbByNik = new Map();
@@ -216,8 +217,9 @@
   let currentRawLogData = [];
   let recentScanMap = new Map();
   let syncQueue = [];
-  let dailyState = { date: "", counts: {} };
+  let dailyState = { date: "", syncedAt: 0, counts: {} };
   let isFlushingQueue = false;
+  let isSyncingState = false;
   let toastTimer = null;
   let overlayTimer = null;
 
@@ -261,7 +263,7 @@
         }
       }
     } catch (e) {}
-    dailyState = { date: today, counts: {} };
+    dailyState = { date: today, syncedAt: 0, counts: {} };
     saveDailyState();
   }
 
@@ -287,9 +289,14 @@
     try { localStorage.setItem(STORAGE_QUEUE_KEY, JSON.stringify(syncQueue)); } catch (e) {}
   }
 
+  // Selalu menyamakan hitungan lokal dengan kondisi terbaru di Spreadsheet
+  // (Jika baris dihapus di Spreadsheet, maka otomatis terbuka kembali untuk di-scan ulang)
   async function syncTodayStateFromServer() {
+    if (isSyncingState) return false;
+    isSyncingState = true;
     const today = getTodayLocalStr();
     loadDailyState();
+
     try {
       const res = await fetch(`${API_LOG_URL}?action=laporan&tanggal=${today}&t=${Date.now()}`, { cache: 'no-store' });
       const result = await res.json();
@@ -304,7 +311,7 @@
           if (jenis === 'MASUK') serverCounts[nik].masuk++;
         });
 
-        // Gabungkan dengan antrean lokal yang belum terkirim hari ini
+        // Tambahkan hanya job hari ini yang masih benar-benar mengantre di perangkat ini
         syncQueue.forEach(job => {
           if (job.tanggal === today) {
             const nik = String(job.nik || '').trim().toUpperCase();
@@ -314,10 +321,14 @@
           }
         });
 
-        dailyState = { date: today, counts: serverCounts };
+        dailyState = { date: today, syncedAt: Date.now(), counts: serverCounts };
         saveDailyState();
+        return true;
       }
-    } catch (e) {}
+    } catch (e) {} finally {
+      isSyncingState = false;
+    }
+    return false;
   }
 
   function preloadAudio() {
@@ -500,10 +511,18 @@
 
     loadDailyState();
     const today = getTodayLocalStr();
-    const personCount = dailyState.counts[inputNIK] || { keluar: 0, masuk: 0 };
-    const totalTapHariIni = personCount.keluar + personCount.masuk;
+    let personCount = dailyState.counts[inputNIK] || { keluar: 0, masuk: 0 };
+    let totalTapHariIni = personCount.keluar + personCount.masuk;
 
-    // 🔒 Batas maksimal 1x KELUAR dan 1x MASUK (lebih dari 2x langsung ditolak)
+    // Jika lokal terlihat penuh/sudah ada data, pastikan kondisi terbaru dari Spreadsheet
+    // (Mengantisipasi jika baris di Spreadsheet baru saja dihapus agar bisa scan ulang)
+    if (totalTapHariIni >= 2 || (Date.now() - (dailyState.syncedAt || 0) > SERVER_SYNC_INTERVAL_MS)) {
+      await syncTodayStateFromServer();
+      personCount = dailyState.counts[inputNIK] || { keluar: 0, masuk: 0 };
+      totalTapHariIni = personCount.keluar + personCount.masuk;
+    }
+
+    // 🔒 Maksimal 1x KELUAR dan 1x MASUK (scan ke-3 atau lebih ditolak)
     if (totalTapHariIni >= 2 || (personCount.keluar >= 1 && personCount.masuk >= 1)) {
       showToast("Jatah istirahat sudah habis!", "error");
       showSuccessOverlay("DITOLAK", karyawan.nama, "-");
@@ -561,14 +580,9 @@
           syncQueue.shift();
           saveQueue();
         } else if (ok && result.status === "error" && String(result.message || "").toLowerCase().includes("habis")) {
-          // Jika di server ternyata sudah 2x, tandai lokal sudah habis dan hapus dari antrean
-          loadDailyState();
-          const nikKey = String(job.nik || '').trim().toUpperCase();
-          dailyState.counts[nikKey] = { keluar: 1, masuk: 1 };
-          saveDailyState();
-
           syncQueue.shift();
           saveQueue();
+          await syncTodayStateFromServer();
           showToast("Jatah istirahat sudah habis!", "error");
         } else {
           throw new Error(result.message || "Gagal mencatat ke server");
@@ -934,8 +948,13 @@
     await syncTodayStateFromServer();
     flushQueue();
 
-    setInterval(() => {
-      if (syncQueue.length > 0 && !isFlushingQueue) flushQueue();
+    setInterval(async () => {
+      if (syncQueue.length > 0 && !isFlushingQueue) {
+        await flushQueue();
+      }
+      if (syncQueue.length === 0) {
+        await syncTodayStateFromServer();
+      }
     }, 8000);
 
     if (window.innerWidth >= 769) {
